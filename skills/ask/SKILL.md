@@ -9,9 +9,9 @@ Answer a legal question using the user's GC AI knowledge base so the response is
 
 ## Steps
 
-1. **Bring in any referenced documents first.** If the question is about a specific file the user attached, upload it (`upload_file`, or `start_file_upload` plus `finish_file_upload` for a sandbox file) and poll `get_files({ id })` until `ready`. If the question is about material already in GC AI, locate it with `get_files`, `get_projects`, or `get_playbooks` as needed.
+1. **Bring in any referenced documents first.** If the question is about a specific file the user attached, upload it (`upload_file`, or `start_file_upload` plus `finish_file_upload` for a sandbox file) and poll `get_files({ id })` until `ready`. If the question is about material already in GC AI, locate it with `get_files`, `get_projects`, `get_vaults`, `get_playbooks`, or `get_skills` as needed.
 
-2. **Ask.** Call `ask_gcai` with the question, scoping it to the relevant files or project when there is one. It is a long-running job: poll `ask_gcai_status` until `status` is `succeeded`, `failed`, or `canceled`.
+2. **Ask.** Call `ask_gcai` with the question, scoping it to the relevant files, project, vault (`vault_id`), playbooks, or skills when applicable. Pass `chat_id` on follow-up questions to continue the same conversation. It is a long-running job: poll `ask_gcai_status` until `status` is `succeeded`, `failed`, or `canceled`.
 
 3. **Present the answer.** Return the grounded answer with its citations to the underlying documents. Do not add legal conclusions the source material does not support.
 
