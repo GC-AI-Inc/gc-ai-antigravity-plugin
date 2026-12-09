@@ -1,4 +1,4 @@
-# GC AI
+# GC AI plugin for Antigravity
 
 **AI assistant for legal teams**
 
