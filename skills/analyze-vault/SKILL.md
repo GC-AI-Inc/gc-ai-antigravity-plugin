@@ -11,11 +11,16 @@ Work with a Contract Intelligence vault—both its structured extraction table a
 
 1. **Locate the vault and read its schema first.**
    - Call `get_vaults` (with `q` if the user named a vault) to get the `vault_id`. If the user wants a new vault, call `create_vault` first.
-   - Always call `get_vault_columns({ vault_id })` before querying rows, filtering, or editing cells. Use the returned `field_key`, `field_type`, `kind`, and `editable` fields—never guess column keys.
+   - If the user did not name a vault and more than one could fit, ask which one instead of querying several.
+   - Call `get_vault_columns({ vault_id })` once per vault before querying rows, filtering, or editing cells, and reuse the result for the rest of the conversation. Use the returned `field_key`, `field_type`, `kind`, and `editable` fields—never guess column keys. Keys differ between vaults (one vault's expiration column may be custom, another's may not exist).
 
 2. **Choose the right query path.**
-   - **Structured portfolio questions** (expiring this quarter, contracts with a counterparty, missing values, sorting/counting across agreements): call `get_vault_documents({ vault_id, filters, sort })`. Combine `filters` with AND using exact `field_key`s and valid operators (`contains`, `equals`, `in`, `date_range`, `is_before`, `is_after`, `number_range`, `boolean`, `list_length`, `equals_only`, `party_contains`, `not_contains`, `not_equals`, `is_empty`, `is_not_empty`). Page with `cursor` only when needed.
-   - **Questions about contract text not captured in columns**: call `ask_gcai({ vault_id, message })` and poll `ask_gcai_status` until terminal status (`succeeded`, `failed`, or `canceled`).
+   - **Structured portfolio questions** (expiring this quarter, contracts with a counterparty, missing values, sorting/counting across agreements): call `get_vault_documents({ vault_id, filters, sort, limit })`. Combine `filters` with AND using exact `field_key`s and valid operators (`contains`, `equals`, `in`, `date_range`, `is_before`, `is_after`, `number_range`, `boolean`, `list_length`, `equals_only`, `party_contains`, `not_contains`, `not_equals`, `is_empty`, `is_not_empty`).
+   - **Every row is heavy.** Each row returns every column with metadata (several KB per document), and there is no way to select fewer columns. Always filter in the query rather than fetching rows and filtering them yourself, and never page through a whole vault.
+   - **Counting:** the response includes `total_count`, the number of documents matching the filters. For "how many" questions, make one call with the filters and `limit: 1` and report `total_count`. Do not page to count.
+   - **Listing:** fetch only as many rows as the answer needs (`limit` up to 100, sorted so the most relevant come first). Use `cursor` only if the user asks for more than one page.
+   - **Relative dates** ("soon", "upcoming", "this quarter"): turn them into a concrete `date_range` from today's date. For "soon" with no other cue, use the next 90 days. State the window you used in the answer instead of asking first.
+   - **Questions about contract text not captured in columns**: call `ask_gcai({ vault_id, message })`. Do not use it for questions the columns can answer; it searches the whole vault and is much slower. Poll `ask_gcai_status` until terminal status (`succeeded`, `failed`, or `canceled`).
 
 3. **Manage vault documents, columns, and cells when requested.**
    - **Add contracts:** Upload with `upload_file` (or `start_file_upload` + `finish_file_upload` for sandbox files) passing `vault_id`. Confirm upload readiness with `get_files({ id })`, not `get_vaults.document_count`.
