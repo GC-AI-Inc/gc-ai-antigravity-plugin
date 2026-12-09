@@ -1,0 +1,19 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "gc-ai",
+  "displayName": "GC AI",
+  "logo": "assets/logo.png",
+  "version": "1.0.0",
+  "description": "AI assistant for legal teams. Connect your GC AI workspace to ask legal questions grounded in your documents, draft contracts and memos, review and redline agreements, and run your team's playbooks.",
+  "suggestedPrompts": [
+    "Review this contract against my NDA playbook and flag the risky clauses",
+    "Summarize the key obligations and deadlines in these uploaded agreements",
+    "Draft a response to this vendor's proposed redlines in the attached agreement"
+  ],
+  "author": {
+    "name": "GC AI",
+    "url": "https://gc.ai"
+  },
+  "homepage": "https://gc.ai",
+  "license": "Proprietary"
+}
