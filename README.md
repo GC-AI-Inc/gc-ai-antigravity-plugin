@@ -2,7 +2,7 @@
 
 **AI assistant for legal teams**
 
-GC AI brings your legal work into Antigravity. Connect your GC AI workspace and put the AI built for in-house legal teams right in the chat. This plugin bundles a GC AI connector with workflow skills, so Antigravity can upload documents, run review plabooks, and answer questions grounded in your own files and legal brain
+GC AI brings your legal work into Antigravity. Connect your GC AI workspace and put the AI built for in-house legal teams right in the chat. This plugin bundles a GC AI connector with workflow skills, so Antigravity can upload documents, run review playbooks, and answer questions grounded in your own files and legal brain.
 
 Requests run as the authenticated GC AI user and are scoped to what that user can access. Usage is billed to your organization, the same as the rest of GC AI.
 
@@ -13,6 +13,17 @@ Requests run as the authenticated GC AI user and are scoped to what that user ca
 - Review and redline agreements
 - Run your team's playbooks and automations
 - Work with the files and projects in your workspace
+
+## Bundled Components
+
+- **MCP Server (`gc-ai`):** Connects to your GC AI workspace at `https://app.gc.ai/api/mcp` via OAuth.
+- **Skills:**
+  - `ask` — Ask legal questions grounded in your GC AI knowledge base and documents.
+  - `review-document` — Run one or more documents through a GC AI review playbook and summarize findings.
+  - `organize-matter` — Group documents into a GC AI project (matter) for scoped review and Q&A.
+  - `analyze-vault` — Query, filter, analyze, and manage GC AI Contract Intelligence vaults.
+- **Subagent:**
+  - `gc-ai-analyst` — Autonomously runs end-to-end document reviews or legal research tasks in the background and reports back with cited findings.
 
 ## Example Prompts
 

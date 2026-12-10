@@ -15,5 +15,12 @@
     "url": "https://gc.ai"
   },
   "homepage": "https://gc.ai",
-  "license": "Proprietary"
+  "repository": "https://github.com/GC-AI-Inc/gc-ai-antigravity-plugin",
+  "license": "MIT",
+  "keywords": [
+    "legal",
+    "contracts",
+    "research",
+    "gc-ai"
+  ]
 }
