@@ -29,7 +29,8 @@ Requests run as the authenticated GC AI user and are scoped to what that user ca
 
 - "Review this contract against my NDA playbook and flag the risky clauses"
 - "Summarize the key obligations and deadlines in these uploaded agreements"
-- "Draft a response to this vendor's proposed redlines in the attached agreement"
+- "Which US state privacy laws are in effect or take effect within 12 months? Include dates and citations"
+- "Which contracts in my vault renew in the next 90 days, and what are their notice deadlines?"
 
 ## Prerequisites
 
