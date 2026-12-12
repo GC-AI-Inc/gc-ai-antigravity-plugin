@@ -1,6 +1,6 @@
 ---
 name: ask
-description: Ask a legal question grounded in the user's GC AI knowledge base, optionally against specific documents. Use for legal research, summarization, or Q&A over the user's own files, playbooks, and skills rather than the model's general knowledge.
+description: Ask GC AI a legal question, optionally against specific documents. Use for legal research (statutes, regulations, case law, and surveys across jurisdictions, such as which state privacy laws are in effect), and for summarization or Q&A over the user's own files, playbooks, and skills. Answers come from GC AI rather than the model's general knowledge. For questions about the contracts in a GC AI vault, use analyze-vault instead.
 ---
 
 # Ask GC AI a grounded question

@@ -1,6 +1,6 @@
 ---
 name: analyze-vault
-description: Query, analyze, and manage GC AI Contract Intelligence vaults—filter and sort extracted contract fields, ask cross-contract questions across a vault, upload contracts into a vault, define custom extraction columns, or correct extracted cell values. Use whenever the user asks about a contract portfolio, renewal dates, obligations across agreements, or managing a GC AI vault.
+description: Query, analyze, and manage the user's GC AI Contract Intelligence vaults—filter and sort extracted contract fields, ask cross-contract questions across a vault, upload contracts into a vault, define custom extraction columns, or correct extracted cell values. Use when the question is about the user's own contracts in a vault, such as their contract portfolio, renewal or expiration dates, or obligations across their agreements, or about managing a GC AI vault. Not for questions about laws, regulations, or other legal research that does not depend on the user's contracts; use the ask skill for those.
 ---
 
 # Analyze and manage a GC AI Contract Intelligence vault
