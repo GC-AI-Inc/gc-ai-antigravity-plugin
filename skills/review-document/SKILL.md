@@ -1,6 +1,6 @@
 ---
 name: review-document
-description: Review one or more documents against a GC AI playbook and summarize the findings. Use when the user wants a contract or document checked, redlined, or run through a review playbook in their GC AI knowledge base.
+description: Review one or more documents against a GC AI playbook and summarize the findings. Use when the user wants a contract or document checked, redlined, or run through a review playbook in their GC AI knowledge base. Not for general legal research without a playbook or vault queries; use ask or analyze-vault instead.
 ---
 
 # Review a document with a GC AI playbook
