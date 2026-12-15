@@ -1,6 +1,6 @@
 ---
 name: organize-matter
-description: Group documents into a GC AI project (matter) so later review and questions are scoped to it. Use when the user is starting a new matter, deal, or case, or wants a set of files kept and worked on together.
+description: Group documents into a GC AI project (matter) so later review and questions are scoped to it. Use when the user is starting a new matter, deal, or case, or wants a set of files kept and worked on together. Not for standalone legal Q&A or playbook reviews without setting up a matter; use ask or review-document instead.
 ---
 
 # Organize a matter in GC AI
