@@ -53,4 +53,9 @@ agy plugin list
 3. Approve access and return to Antigravity. Every request runs scoped to your signed-in GC AI account (`https://app.gc.ai/api/mcp`).
 
 ## Legal
-This plugin is provided under the MIT License, with no warranty. It is not part of the "Services" under the Service Agreement. Any use of the GC AI Platform through the plugin remains governed by gc.ai/service-agreement or gc.ai/terms, as applicable, and/or the customer's Order Form.
+
+This plugin is provided under the MIT License, with no warranty. It is not part of the "Services" under the Service Agreement. Any use of the GC AI Platform through the plugin remains governed by [gc.ai/service-agreement](https://gc.ai/service-agreement) or [gc.ai/terms](https://gc.ai/terms), as applicable, and/or the customer's Order Form.
+
+The GC AI name and logo are trademarks of General Counsel AI, Inc. and are not licensed under the MIT License.
+
+Content sent to or from GC AI in Antigravity is also processed by Google under your Antigravity terms.
